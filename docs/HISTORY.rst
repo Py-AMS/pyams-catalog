@@ -1,6 +1,11 @@
 Changelog
 =========
 
+2.2.2
+-----
+ - updated query length getter
+ - updated doctests and Gitlab-CI
+
 2.2.1
 -----
  - updated index script logging
