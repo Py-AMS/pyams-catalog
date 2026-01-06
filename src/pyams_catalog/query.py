@@ -85,7 +85,7 @@ class CatalogResultSet:
             yield item
 
     def __len__(self):
-        if isinstance(self.query, ResultSet):
+        if isinstance(self.query, (list, tuple, ResultSet)):
             nb_docs = len(self.query)
         else:
             nb_docs = self.query[0]
