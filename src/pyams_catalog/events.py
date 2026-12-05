@@ -23,7 +23,7 @@ from pyramid.events import subscriber
 from zope.intid.interfaces import IIntIdRemovedEvent
 from zope.lifecycleevent import IObjectAddedEvent, IObjectModifiedEvent
 
-from pyams_catalog.interfaces import DISABLE_CATALOG_SETTINGS_KEY
+from pyams_catalog.interfaces import DISABLE_CATALOG_SETTINGS_KEY, INoAutoIndex
 from pyams_catalog.utils import index_object, reindex_object, unindex_object
 from pyams_utils.registry import get_utilities_for, get_pyramid_registry
 
@@ -34,6 +34,8 @@ __docformat__ = 'restructuredtext'
 @subscriber(IObjectAddedEvent, context_selector=IPersistent)
 def handle_new_object(event):
     """Index new persistent object"""
+    if INoAutoIndex.providedBy(event.object):
+        return
     registry = get_pyramid_registry()
     if asbool(registry.settings.get(DISABLE_CATALOG_SETTINGS_KEY)):
         return
@@ -44,6 +46,8 @@ def handle_new_object(event):
 @subscriber(IObjectModifiedEvent, context_selector=IPersistent)
 def handle_modified_object(event):
     """Update catalog for modified persistent object"""
+    if INoAutoIndex.providedBy(event.object):
+        return
     registry = get_pyramid_registry()
     if asbool(registry.settings.get(DISABLE_CATALOG_SETTINGS_KEY)):
         return
@@ -58,6 +62,8 @@ def handle_removed_object(event):
     Don't use IObjectRemovedEvent to avoid objects from being already unregistered
     from IIntId utility!!!
     """
+    if INoAutoIndex.providedBy(event.object):
+        return
     registry = get_pyramid_registry()
     if asbool(registry.settings.get(DISABLE_CATALOG_SETTINGS_KEY)):
         return
