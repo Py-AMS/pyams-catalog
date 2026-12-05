@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.0.1
+-----
+ - updated package include exclusion rules for ZMI in tests (required to avoid cyclic dependencies)
+
 3.0.0
 -----
  - updated Python support for versions 3.9 to 3.15

@@ -30,6 +30,6 @@ def include_package(config):
     try:
         import pyams_zmi
     except ImportError:
-        config.scan(ignore=[re.compile(r'pyams_catalog\..*\.zmi\.?.*').search])
+        config.scan(ignore=[re.compile(r'pyams_catalog\.zmi\.?.*').search])
     else:
         config.scan()
