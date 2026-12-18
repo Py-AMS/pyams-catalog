@@ -110,8 +110,8 @@ def index_site(request, autocommit=True):
                     catalog.reindex_doc(intids.register(document), document)
                     if not index % 100:
                         transaction.savepoint()
+            if autocommit:
+                transaction.commit()
         finally:
             set_local_registry(None)
-        if autocommit:
-            transaction.commit()
     return application

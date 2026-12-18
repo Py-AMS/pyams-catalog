@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.0.2
+-----
+ - update site index script to keep local registry until transaction is committed
+
 3.0.1
 -----
  - updated package include exclusion rules for ZMI in tests (required to avoid cyclic dependencies)
